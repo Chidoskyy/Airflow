@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+  airflow:
+    image: apache/airflow:3.1.7
+    container_name: airflow_mini
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./requirements.txt:/requirements.txt
+    ports:
+      - "8085:8080"
+    command: >
+      bash -c "
+      pip install -r /requirements.txt &&
+      airflow standalone
+      "
